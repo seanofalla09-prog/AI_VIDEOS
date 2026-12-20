@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Metro Manila | Environmental monitoring</title>
+<!-- Projected and simplified Philippine boundary data from NAMRIA and PSA via OCHA COD-AB,
+CC BY 3.0 IGO. Source: https://github.com/faeldon/philippines-json-maps
+MIT License
+
+Copyright (c) James Faeldon.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+ -->
+<style>
+*{box-sizing:border-box}
+:root{--ink:#112e36;--sub:#4c6569;--teal:#006c63;--edge:#d9e3e2;--blue:#285f9f;--heat:#ae411d}
+body{background:#f4f7f6;color:var(--ink);font-family:Inter,Calibri,"Liberation Sans",Arial,sans-serif;margin:0;font-variant-numeric:tabular-nums}
+main{max-width:1160px;margin:auto;padding:29px 30px 20px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #2392b8;outline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1{font-size:33px;letter-spacing:-1.2px;line-height:1.15}
+header,.row,.met,.tag,.modes,.top,.selectors,.bottom,.numbers,.stat,.choice{display:flex;align-items:center}
+header,.row,.top,.bottom,.stat{justify-content:space-between;gap:12px}
+header{margin-bottom:20px}
+header .tag{gap:9px;margin-bottom:6px;color:var(--teal);font-size:12px;letter-spacing:1.75px;font-weight:700}
+.modes,.selectors{padding:4px;background:#e2ebe9;gap:2px;border-radius:10px}
+.modes button,.selectors button{border:none;border-radius:7px;font-size:14px;background:transparent;padding:10px 14px;font-weight:600}
+.modes button[aria-pressed=true]{background:var(--ink);color:white}
+.selectors{background:#f0f3f3}
+.selectors button{font-size:13px;padding:7px 11px;color:var(--sub)}
+.selectors button[aria-pressed=true]{background:white;color:var(--teal);box-shadow:0 1px 3px #26363a23}
+.grid{display:grid;grid-template-columns:1.85fr 1fr;gap:16px}
+section,aside{border:1px solid var(--edge);border-radius:16px;background:white;overflow:hidden}
+.area{display:flex;flex-direction:column}
+.top{padding:12px 17px}
+h2{font-size:19px;letter-spacing:-.4px}
+#map{position:relative;aspect-ratio:720/428;overflow:hidden;background:#cee6ee}
+#map>svg{width:100%;height:100%;display:block}
+.pin{position:absolute;transform:translate(-50%,-100%);border:0;background:none;padding:0 0 12px;isolation:isolate;z-index:1}
+.pin:after,.pin:before{content:"";position:absolute;left:50%;transform:translate(-50%,50%);bottom:0}
+.pin:before{background:#fff;bottom:10px;width:2px;height:21px;z-index:-1}
+.pin:after{width:9px;height:9px;background:var(--ink);border:2px solid white;border-radius:50%;box-shadow:0 1px 4px #132b334a}
+.pin[aria-pressed=true]:after{background:var(--teal);box-shadow:0 0 0 6px #19796632}
+.pin b{display:flex;gap:8px;align-items:center;padding:5px 10px 5px 5px;border:2px solid white;box-shadow:0 3px 7px #00444523;background:white;border-radius:10px;font-size:17px;white-space:nowrap}
+.pin b i{color:white;background:var(--ink);border-radius:6px;padding:4px 0;width:25px;font-size:15px;font-style:normal}
+.pin[aria-pressed=true] b,.pin:hover b{color:white;background:var(--teal)}
+.pin[aria-pressed=true] b i,.pin:hover b i{color:var(--teal);background:white}
+.pin em{position:absolute;left:50%;top:calc(100% + 11px);transform:translateX(-50%);white-space:nowrap;font-size:16px;font-weight:bold;font-style:normal;text-shadow:0 0 3px white,0 1px 1px white}
+aside{padding:26px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.status,.caps{font-size:12px;font-weight:bold;letter-spacing:1.35px;text-transform:uppercase;color:var(--sub)}
+.status{display:inline-flex;align-items:center;gap:6px;letter-spacing:0;text-transform:none;font-size:13px;background:#eff3f3;padding:6px 10px;border-radius:18px}
+.status.ok{color:#066552;background:#e1f6eb}
+.status.ok:before{content:"";background:#118062;width:7px;height:7px;border-radius:50%}
+.city{font-size:31px;margin:9px 0 3px;letter-spacing:-1px}
+.meta,.bottom,details,.stamp{font-size:14px;color:var(--sub);line-height:1.4}
+.numbers{gap:6px;padding:23px 0;border-block:1px solid var(--edge)}
+.numbers>div{flex:1}
+.met{font-size:14px;gap:5px;color:var(--sub)}
+.numbers strong{font-size:37px;display:block;margin-top:8px;letter-spacing:-1.2px}
+.temp{color:var(--heat)}.rh{color:var(--blue)}
+.met svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9}
+.stat{font-size:15px;margin-top:10px;color:var(--sub)}
+.stat b{color:var(--ink)}
+.stamp{font-size:14px}
+#summary{padding:18px 22px 12px;margin-top:16px}
+#summary>.row{margin-bottom:10px}
+#summary .meta{font-size:14px}
+#summary button,.tablehead{display:grid;align-items:center;grid-template-columns:1.07fr 1fr 1fr;gap:6%;text-align:left;width:100%;padding:10px 12px;border:0;background:transparent;font-size:16px}
+#summary button{border-top:1px solid #e4ebea}
+#summary button:hover,#summary button[aria-pressed=true]{background:#f0f8f6}
+.choice{gap:11px;font-weight:600}
+.choice i{font-style:normal;font-size:14px;background:#e4eeec;color:var(--teal);border-radius:6px;display:inline-grid;place-items:center;min-width:26px;height:26px}
+[aria-pressed=true] .choice i{background:var(--teal);color:white}
+.tablehead{font-size:13px;font-weight:600;color:var(--sub);padding-block:5px 9px}
+.bar{display:flex;align-items:center;gap:14px;font-weight:bold}
+.bar>span{width:65px;white-space:nowrap}
+.bar>i{flex:1;background:#edf1f1;border-radius:5px;height:8px;overflow:hidden}
+.bar>i>i{display:block;background:currentColor;height:100%;border-radius:5px;opacity:.79}
+.bottom{font-size:12px;padding:13px 2px 0;align-items:start;flex-wrap:wrap}
+summary{font-size:12px;cursor:pointer}
+details[open]{max-width:510px}
+details p{font-size:13px;margin-top:6px}
+a{color:var(--teal)}
+[hidden]{display:none!important}
+@media(max-width:980px){.grid{grid-template-columns:1.5fr 1fr}.city{font-size:26px}aside{gap:10px;padding:15px}.numbers{padding:14px 0}.numbers strong{font-size:30px}.stamp,.stat,.met{font-size:13px}.pin b{font-size:14px}.pin em{font-size:14px}.pin b i{width:21px;font-size:13px}.top{padding:10px}.top h2{font-size:17px}.area{justify-content:space-between}main{padding:18px}}
+@media(max-width:820px){header{flex-wrap:wrap}.grid{grid-template-columns:1fr}h1{font-size:28px}.numbers strong{font-size:33px}#summary>.row{flex-wrap:wrap;gap:5px}aside{padding:20px}#summary button,.tablehead{gap:3%;padding-inline:4px}.bar{gap:4px}}
+@media(max-width:550px){main{padding:16px 10px}header{margin:0 5px 14px}h1{font-size:26px}.top h2{font-size:16px}.top{gap:5px}.selectors button{padding:6px 7px;font-size:12px}.pin b{font-size:12px;gap:4px;padding:2px 4px 2px 2px;border-radius:7px;border-width:1px}.pin b i{font-size:11px;width:17px;padding:3px 0;border-radius:4px}.pin em{font-size:11px;top:calc(100% + 7px)}.pin{padding-bottom:8px}.pin:after{width:6px;height:6px}.pin:before{height:12px;bottom:6px}#summary{padding:14px 10px 9px}.bar{flex-direction:column;align-items:start;gap:5px}.bar>i{width:100%;flex:none;height:5px}#summary button,.tablehead{grid-template-columns:1.3fr 1fr .95fr;font-size:13px;gap:4%}.tablehead{font-size:11px}.choice{gap:5px}.choice i{min-width:20px;height:22px;font-size:12px}.bottom{gap:5px}#summary .meta{font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><div class="tag"><svg width="23" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.1"><path d="M1 10h5L9 2l5 16 4-11 2 3h3"/></svg>ENVIRONMENTAL MONITORING</div>
+<h1>Metro Manila stations</h1></div>
+<div class="modes" role="group" aria-label="Data source">
+<button id="case">Case study</button><button id="sample">Sample marker</button><button id="live" hidden>ThingSpeak</button>
+</div>
+</header>
+<div class="grid">
+<section class="area">
+<div class="top"><h2>Station map</h2><div class="selectors" role="group" aria-label="Marker values">
+<button id="t">Temperature</button><button id="h">Humidity</button></div></div>
+<div id="map" aria-label="Metro Manila map" role="group">
+<svg viewBox="0 0 720 428" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<g stroke="#a9bfb9" stroke-width="1.45" stroke-linejoin="round">
+<path fill="#edf0e5" d="M89.2,-217.7 59.1,-236.6 36.4,-230.7 29.3,-215.1 -2.4,-191.9 -2.7,-172.4 -31.8,-188.7 -51.5,-167.4 -46.9,-122.1 -20.5,-103.6 -24.9,-68.7 13.5,-32.5 28.9,-23.5 54.4,-18.6 62.1,-1.4 81.3,8.9 107.9,-11.3 113.1,-21.3 107.6,-41.8 108.0,-72.4 112.2,-87.8 125.9,-82.3 126.8,-103.5 138.7,-112.7 124.2,-133.5 118.9,-151.5 98.4,-182.6 89.2,-217.7Z"/>
+<path fill="#edf0e5" d="M163.6,-47.5 145.9,-68.8 113.8,-76.8 108.0,-72.4 107.6,-41.8 113.1,-21.3 107.4,-0.2 114.2,21.7 131.0,21.4 145.6,2.4 197.3,52.8 218.1,42.8 181.7,-1.7 169.7,-21.0 163.6,-47.5Z"/>
+<path fill="#f1f2e9" d="M719.0,373.0 725.0,330.1 651.1,351.5 607.3,389.5 633.1,423.6 658.8,393.7 706.1,406.6 719.0,373.0Z"/>
+<path fill="#edf0e5" d="M962.5,-100.7 827.1,-115.4 842.4,-59.1 817.8,-21.1 819.7,5.7 767.4,54.4 756.5,110.1 714.0,100.7 606.7,152.4 594.9,130.4 549.5,168.5 553.6,215.2 594.1,217.2 601.2,246.4 629.8,264.3 663.5,323.0 651.1,351.5 725.0,330.1 789.3,280.0 841.1,277.3 854.6,268.2 876.0,265.3 827.2,193.0 855.3,194.1 901.7,174.6 922.4,205.4 955.6,228.0 981.1,215.7 971.4,144.4 1000.5,102.9 981.5,-65.8 962.5,-100.7Z"/>
+<path fill="#f1f2e9" d="M750.2,385.7 719.0,373.0 706.1,406.6 658.8,393.7 633.1,423.6 660.6,441.9 702.3,499.0 733.9,586.9 760.7,608.9 770.9,643.3 761.2,597.5 770.9,557.8 776.2,476.0 755.2,441.2 750.2,385.7Z"/>
+<path fill="#edf0e5" d="M549.5,168.5 529.2,212.6 547.0,263.2 518.6,312.8 521.2,344.2 543.3,359.2 577.2,303.1 629.8,264.3 601.2,246.4 594.1,217.2 553.6,215.2 549.5,168.5Z"/>
+<path fill="#edf0e5" d="M1015.0,-117.6 1003.7,-160.1 1017.3,-187.4 1006.6,-260.8 844.9,-248.7 774.4,-257.4 750.9,-224.4 709.0,-236.5 661.6,-236.2 630.7,-189.5 602.2,-188.8 556.2,-140.2 592.2,-134.6 563.2,-76.3 562.8,-34.2 578.7,-8.1 600.4,9.1 652.3,5.5 660.4,18.6 757.6,23.0 767.4,54.4 819.7,5.7 817.8,-21.1 842.4,-59.1 827.1,-115.4 962.5,-100.7 1015.0,-117.6Z"/>
+<path fill="#edf0e5" d="M578.7,-8.1 549.1,39.8 550.0,92.7 579.8,95.3 594.9,130.4 606.7,152.4 714.0,100.7 756.5,110.1 767.4,54.4 757.6,23.0 660.4,18.6 652.3,5.5 600.4,9.1 578.7,-8.1Z"/>
+<path fill="#f1f2e9" d="M651.1,351.5 663.5,323.0 629.8,264.3 577.2,303.1 543.3,359.2 528.5,415.5 578.4,385.8 607.3,389.5 651.1,351.5Z"/>
+<path fill="#edf0e5" d="M841.1,277.3 789.3,280.0 725.0,330.1 719.0,373.0 750.2,385.7 787.1,371.2 841.1,277.3Z"/>
+<path fill="#e3ede6" d="M284.9,160.0 282.6,164.3 273.9,162.1 274.1,169.7 264.1,170.3 262.4,169.1 244.8,170.6 241.3,167.5 237.2,170.5 233.2,170.1 226.3,174.4 218.3,172.4 193.6,172.4 195.9,177.5 201.3,182.9 203.7,182.0 229.0,182.0 226.5,185.4 219.3,186.6 222.3,201.4 225.0,204.5 226.0,217.5 231.2,217.0 233.5,244.6 225.3,245.3 217.6,233.8 208.0,222.3 205.2,224.6 206.9,229.7 211.9,237.0 218.3,240.0 220.4,244.0 197.2,249.3 197.7,257.7 224.2,254.2 231.0,255.0 246.7,254.1 248.2,256.5 233.8,257.1 223.8,261.7 219.7,265.6 225.3,273.9 230.5,279.5 236.5,266.9 237.6,262.2 242.8,263.7 240.9,269.6 254.9,283.7 249.6,289.0 257.2,289.1 258.3,292.2 264.8,293.0 268.2,298.6 273.1,299.8 277.4,308.3 285.7,327.6 286.7,332.8 290.0,335.8 314.1,328.7 350.4,291.3 351.7,287.5 357.2,280.8 363.7,269.5 370.4,263.9 370.8,259.4 365.1,247.3 358.1,242.7 356.1,239.5 337.9,225.3 295.0,191.0 301.6,168.8 292.1,165.1 292.8,160.4 284.9,160.0Z"/>
+<path fill="#e3ede6" d="M440.8,267.8 439.9,242.8 424.3,243.5 388.6,266.4 370.5,257.6 351.7,287.5 385.5,315.5 423.5,315.6 441.2,286.2 440.8,267.8Z"/>
+<path fill="#e9f0e8" d="M529.0,201.8 536.6,175.9 584.8,152.2 598.0,119.3 579.8,95.3 539.1,83.3 503.7,111.4 491.1,151.7 471.6,184.7 481.3,207.6 490.9,194.5 529.0,201.8Z"/>
+<path fill="#e9efe5" d="M529.0,201.8 490.9,194.5 481.3,207.6 488.1,257.1 440.8,267.8 441.2,286.2 423.5,315.6 456.2,334.4 485.6,359.9 513.3,361.4 521.2,344.2 518.6,312.8 544.0,287.6 547.0,263.2 529.0,201.8Z"/>
+<path fill="#e0eae4" d="M539.1,83.3 550.6,63.3 559.4,18.2 576.6,11.5 579.1,-15.8 562.8,-34.2 563.2,-76.3 576.9,-112.8 569.4,-133.8 545.4,-107.5 506.4,-95.8 472.9,-56.4 401.5,-60.6 376.3,-33.2 346.3,-11.0 363.5,58.2 327.6,91.1 297.9,160.2 295.0,191.0 357.1,239.8 364.8,217.3 394.9,232.7 406.0,225.6 439.9,242.8 440.8,267.8 488.1,257.1 481.3,207.6 471.6,184.7 491.1,151.7 503.7,111.4 539.1,83.3Z"/>
+<path fill="#e3ede6" d="M439.9,242.8 406.0,225.6 394.9,232.7 364.8,217.3 357.1,239.8 370.5,257.6 388.6,266.4 424.3,243.5 439.9,242.8Z"/>
+<path fill="#e3ede6" d="M347.1,9.2 344.6,-5.1 358.4,-23.1 376.3,-33.2 387.1,-47.1 395.3,-47.4 401.5,-60.6 456.7,-60.8 472.9,-56.4 493.3,-81.6 495.7,-96.4 506.4,-95.8 524.7,-105.1 520.1,-118.1 498.2,-116.4 495.6,-129.0 470.6,-127.9 447.8,-131.3 447.4,-139.6 431.9,-147.9 408.0,-143.3 397.4,-153.3 374.6,-145.1 366.0,-126.5 371.8,-123.8 366.3,-105.8 317.9,-85.2 330.8,-68.5 324.1,-45.0 326.5,-33.6 317.7,-13.8 316.6,-0.4 347.1,9.2Z"/>
+<path fill="#e3ede6" d="M363.3,51.1 348.1,47.6 339.0,68.3 329.4,59.9 315.5,64.0 308.1,83.7 317.0,94.0 291.5,110.9 257.8,113.1 248.7,120.0 236.3,118.0 242.7,137.0 237.2,149.2 250.5,169.5 297.9,160.2 303.6,143.5 316.1,119.4 315.4,112.8 327.6,91.1 348.2,72.3 363.3,51.1Z"/>
+<path fill="#e9f0e8" d="M218.1,42.8 201.9,55.3 164.2,24.7 156.2,32.2 166.2,44.3 185.5,59.5 183.2,67.0 195.4,91.3 206.3,104.9 211.7,126.8 237.2,149.2 242.7,137.0 236.3,118.0 248.7,120.0 257.8,113.1 291.5,110.9 317.0,94.0 308.1,83.7 286.2,97.8 274.0,92.6 270.9,84.8 251.3,75.5 234.6,59.8 224.4,39.1 218.1,42.8Z"/>
+<path fill="#e9efe5" d="M164.2,24.7 145.6,2.4 122.3,31.1 160.1,65.0 171.1,86.4 184.5,101.2 207.3,133.2 206.7,147.0 220.0,166.7 250.5,169.5 237.2,149.2 211.7,126.8 206.3,104.9 195.4,91.3 183.2,67.0 185.5,59.5 166.2,44.3 156.2,32.2 164.2,24.7Z"/>
+<path fill="#e0eae4" d="M317.9,-85.2 312.1,-91.1 295.5,-92.9 286.5,-79.2 284.4,-69.0 271.2,-44.8 281.4,-25.7 248.6,-21.2 231.6,-12.5 210.1,-43.5 197.0,-43.5 183.0,-49.1 178.3,-41.2 161.4,-43.7 169.7,-21.0 181.7,-1.7 218.1,42.8 224.4,39.1 234.6,59.8 251.3,75.5 270.9,84.8 274.0,92.6 286.2,97.8 308.1,83.7 315.5,64.0 329.4,59.9 339.0,68.3 348.1,47.6 363.3,51.1 367.6,43.9 353.9,29.7 351.7,11.0 347.1,9.2 316.6,-0.4 317.7,-13.8 326.5,-33.6 324.1,-45.0 330.8,-68.5 317.9,-85.2Z"/>
+<path fill="#e9f0e8" d="M450.5,350.3 456.2,334.4 438.3,322.3 421.5,314.7 405.5,314.0 393.0,317.1 385.5,315.5 370.6,302.1 350.4,291.3 313.6,329.1 316.5,344.0 320.7,349.8 335.5,359.7 335.0,375.2 343.2,378.0 341.7,396.5 362.6,396.4 381.3,387.0 386.0,389.1 395.8,384.1 399.1,376.4 414.3,372.8 413.2,385.4 423.9,385.4 432.1,370.9 445.1,386.2 454.9,380.9 446.7,370.0 457.1,356.2 450.5,350.3Z"/>
+<path fill="#e0eae4" d="M389.8,448.6 382.7,448.2 361.9,452.9 358.2,457.3 346.3,453.4 332.5,441.4 318.4,436.8 312.6,403.5 313.7,391.9 301.1,394.9 272.5,398.5 271.9,426.4 262.2,444.9 268.5,448.6 294.7,456.8 290.2,472.0 285.5,479.7 276.8,477.7 286.3,462.6 280.1,458.0 276.5,476.9 266.5,483.8 270.1,485.9 275.9,489.5 301.1,499.7 297.4,513.3 309.2,518.0 320.7,533.1 319.1,544.7 321.5,557.8 339.5,564.8 346.8,576.6 351.6,589.3 359.3,601.9 367.0,600.3 374.6,591.6 385.4,586.6 392.2,591.7 401.9,583.8 401.3,573.9 410.5,565.5 411.6,536.5 413.7,531.8 416.7,514.7 412.5,503.7 415.9,478.3 414.1,461.8 389.8,448.6Z"/>
+<path fill="#e3ede6" d="M313.6,329.1 290.0,335.8 286.5,332.7 271.1,341.8 277.7,365.3 271.5,372.7 272.5,398.5 301.1,394.9 313.7,391.9 312.6,403.5 318.4,436.8 332.5,441.4 346.3,453.4 358.2,457.3 361.9,452.9 382.7,448.2 389.8,448.6 362.6,396.4 341.7,396.5 343.2,378.0 335.0,375.2 335.5,359.7 320.7,349.8 316.5,344.0 313.6,329.1Z"/>
+<path fill="#e9f0e8" d="M436.0,534.3 440.0,529.0 445.0,511.5 448.1,486.6 456.9,455.5 461.0,448.0 489.0,451.5 500.6,443.4 512.2,416.9 517.2,414.5 533.2,395.9 530.5,386.9 517.3,374.0 513.3,361.4 479.3,361.1 466.7,371.8 466.6,380.7 454.9,380.9 445.1,386.2 432.1,370.9 423.9,385.4 413.2,385.4 414.3,372.8 399.1,376.4 395.8,384.1 386.0,389.1 381.3,387.0 362.6,396.4 389.8,448.6 414.1,461.8 415.9,478.3 412.5,503.7 416.7,514.7 413.7,531.8 436.0,534.3Z"/>
+<path fill="#e9efe5" d="M479.3,361.1 474.6,354.8 464.4,349.2 450.5,350.3 457.1,356.2 446.7,370.0 454.9,380.9 466.6,380.7 466.7,371.8 479.3,361.1Z"/>
+</g>
+<g font-size="14" fill="#536f69" text-anchor="middle" font-weight="500">
+<text x="291" y="46">Valenzuela</text><text x="297" y="141">Caloocan</text><text x="522" y="148">Marikina</text><text x="530" y="284">Pasig</text><text x="439" y="400">Taguig</text><text x="616" y="65" font-size="15" letter-spacing="3">RIZAL</text>
+<text x="115" y="247" font-size="21" font-family="Georgia,serif" font-style="italic" fill="#386b80" letter-spacing="1.1">Manila Bay</text>
+<text x="591" y="396" font-size="16" font-style="italic" font-family="Georgia,serif" fill="#386b80">Laguna</text><text x="591" y="413" font-size="16" font-style="italic" font-family="Georgia,serif" fill="#386b80">de Bay</text>
+</g>
+<g fill="#1d414b" font-size="15" font-weight="bold" text-anchor="middle"><text x="41" y="36">N</text><path d="M41 43 31 71 41 65 51 71Z"/><text x="74" y="390">5 km</text><path d="M26 396v7h97v-7" stroke="#1d414b" fill="none" stroke-width="2.5"/></g>
+</svg>
+<div id="pins"></div></div>
+</section>
+<aside id="detail" aria-live="polite"></aside>
+</div>
+<section id="summary">
+<div class="row"><h2>Station comparison</h2><p class="meta" id="insight"></p></div>
+<div class="tablehead"><span>Station</span><span>Temperature</span><span>Relative humidity</span></div>
+<div id="list"></div>
+</section>
+<div class="bottom"><span id="hint"></span>
+<details><summary>Map credits and scale</summary>
+<p>Boundaries by NAMRIA and PSA via <a href="https://data.humdata.org/dataset/cod-ab-phl">OCHA COD-AB</a>, <a href="https://creativecommons.org/licenses/by/3.0/igo/">CC BY 3.0 IGO</a>. Adapted from <a href="https://github.com/faeldon/philippines-json-maps">James Faeldon’s Philippine boundary files</a> (MIT). Simplified local projection centered at 14.615° N. Site names refer to the three assigned locations.</p>
+<p>Temperature bars span 0–40 °C and humidity bars span 0–100% RH. Values outside the bar scale appear numerically. In live mode, only readings aged 0–60 seconds enter the comparison. Times use Philippine Standard Time (UTC+8).</p></details></div>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const sites={A:["Manila","STATION-001"],B:["Quezon City","STATION-002"],C:["Makati","STATION-003"]};
+const records=[{id:"A",t:31,h:70,lat:14.5995,lon:120.9842},
+ {id:"B",t:28,h:82,lat:14.6760,lon:121.0437},
+ {id:"C",t:34,h:65,lat:14.5547,lon:121.0244}];
+const sample=[{...records[0],t:31.5,h:72}];
+const hosted=location.protocol==="http:" && ["127.0.0.1","localhost"].includes(location.hostname) && location.port==="8765";
+let mode=hosted?"live":"case",variable="t",active="A",liveRows=[],sync="Reading channels…",busy=false;
+const thermometer='<svg viewBox="0 0 24 24" class="temp"><path d="M9 14V5a3 3 0 0 1 6 0v9a5 5 0 1 1-6 0Z"/><path d="M12 8v11"/></svg>';
+const drop='<svg viewBox="0 0 24 24" class="rh"><path d="M12 2C9 7 5 10 5 15a7 7 0 0 0 14 0c0-5-4-8-7-13Z"/><path d="M9 15q0 3 3 3"/></svg>';
+const age=d=>(Date.now()-Date.parse(d.time))/1000;
+const fresh=d=>!d.error && (mode!=="live" || (age(d)>=0 && age(d)<=60));
+const value=(d,key)=>d.error?"—":Number(d[key].toFixed(1))+(key==="t"?" °C":"%");
+const stamp=d=>new Date(d.time).toLocaleString("en-PH",{timeZone:"Asia/Manila",day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit"})+" PHT";
+function choose(id){active=id;draw()}
+function button(id,html,kind,parent,pressed,label){
+ const b=document.createElement("button");b.innerHTML=html;b.className=kind;
+ b.setAttribute("aria-label",label);b.setAttribute("aria-pressed",pressed);
+ b.onclick=()=>{choose(id);document.querySelector("#"+parent+" [aria-pressed=true]")?.focus({preventScroll:true})};
+ el(parent).append(b);return b;
+}
+function bar(d,k){
+ if(!fresh(d)) return '<span class="meta">'+(d.error?"Unavailable":"Stale")+'</span>';
+ const width=Math.max(0,Math.min(100,d[k]*(k==="t"?2.5:1)));
+ return '<div class="bar '+(k==="t"?"temp":"rh")+'"><span>'+value(d,k)+'</span><i><i style="width:'+width+'%"></i></i></div>';
+}
+function draw(){
+ const data=mode==="case"?records:mode==="sample"?sample:liveRows;
+ for(const key of ["t","h","case","sample","live"]) el(key).setAttribute("aria-pressed",key===variable||key===mode);
+ el("summary").hidden=mode==="sample";
+ el("hint").textContent=mode==="live"?sync:mode==="sample"?"Illustrative output only. The Manila example uses different values from the case study.":"Exam data • Select a map marker or a station row to inspect its readings.";
+ el("pins").replaceChildren();el("list").replaceChildren();
+ const current=data.find(d=>d.id===active)||data[0];
+ if(!current){el("detail").textContent=sync;el("insight").textContent="";return}
+ active=current.id;
+ let outside=false;
+ for(const d of data){
+  const name=sites[d.id][0],sel=d.id===active;
+  const label="Station "+d.id+", "+name+", "+(fresh(d)?value(d,"t")+", "+value(d,"h")+" RH":d.error||"Stale");
+  button(d.id,'<span class="choice"><i>'+d.id+'</i>'+name+'</span>'+bar(d,"t")+bar(d,"h"),"station","list",sel,label);
+  if(d.error) continue;
+  const x=360+(d.lon-121.021)*2160*Math.cos(14.615*Math.PI/180);
+  const y=214-(d.lat-14.615)*2160;
+  if(x<0||y<0||x>720||y>428){if(sel)outside=true;continue}
+  const b=button(d.id,'<b><i>'+d.id+'</i>'+(fresh(d)?value(d,variable):"Stale")+'</b><em>'+name+'</em>',"pin","pins",sel,label);
+  b.style.left=(x/7.2)+"%";b.style.top=(y/4.28)+"%";
+ }
+ const valid=data.filter(fresh);
+ const highest=k=>valid.filter(d=>d[k]===Math.max(...valid.map(r=>r[k]))).map(d=>d.id).join(" & ");
+ el("insight").textContent=valid.length>=2?"Hottest · "+highest("t")+"     /     Highest humidity · "+highest("h"):
+  valid.length?"One reading available":"No current readings";
+ const d=current,city=sites[d.id][0];
+ const state=mode==="sample"?"Connected":mode==="case"?"Snapshot":d.error?"Unavailable":fresh(d)?"Recent":"Stale";
+ const info=mode==="case"?"Case study • Time not supplied":mode==="sample"?"Illustration • No live connection":d.error||"Last entry • "+stamp(d);
+ const meta=mode==="sample"?"Sample monitoring station • Manila":"Station "+d.id+" • Metro Manila";
+ const body='<div><div class="row"><span class="caps">'+sites[d.id][1]+'</span><span class="status '+(state==="Connected"||state==="Recent"?"ok":"")+'">'+state+'</span></div><h2 class="city">'+city+'</h2><p class="meta">'+meta+'</p></div>'+
+ '<div class="numbers"><div><div class="met">'+thermometer+'Temperature</div><strong class="temp">'+value(d,"t")+'</strong></div><div><div class="met">'+drop+'Humidity</div><strong class="rh">'+value(d,"h")+'</strong></div></div>'+
+ '<div><h3 class="caps">Geographical coordinates</h3><div class="stat">Latitude <b>'+(d.error?"—":d.lat.toFixed(4))+'</b></div><div class="stat">Longitude <b>'+(d.error?"—":d.lon.toFixed(4))+'</b></div></div>'+
+ '<p class="stamp" id="time"></p>';
+ el("detail").innerHTML=body;el("time").textContent=info+(outside?" • Outside map extent":"");
+}
+async function poll(){
+ if(busy||mode!=="live")return;
+ busy=true;
+ try{
+  const res=await fetch("/data",{cache:"no-store",signal:AbortSignal.timeout(15500)});
+  if(!res.ok)throw Error("Read unavailable");
+  liveRows=await res.json();sync="ThingSpeak • Checks every 20 s • Recent means updated within 60 s.";
+ }catch(e){liveRows=[];sync="Local server unavailable. The dashboard will retry in 20 seconds."}
+ finally{busy=false;if(mode==="live")draw()}
+}
+for(const k of ["case","sample","live"])el(k).onclick=()=>{mode=k;active="A";draw();if(k==="live")poll()};
+for(const k of ["t","h"])el(k).onclick=()=>{variable=k;draw()};
+el("live").hidden=!hosted;draw();if(hosted){poll();setInterval(poll,20000)}
+</script>
+</body>
+</html>
