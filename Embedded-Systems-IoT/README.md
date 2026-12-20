@@ -1,12 +1,27 @@
-# Environmental monitoring with a Raspberry Pi 4
+# Metro Manila environmental monitoring
 
-A Raspberry Pi reads ambient temperature and relative humidity from a DHT22 every 20 seconds. The dashboard compares three Metro Manila stations using the included sample data or private ThingSpeak channels.
+[Download the VS Code project](StationProject-VSCode.zip) · [PDF answers](Embedded-Systems-Answers.pdf) · [Word answers](Embedded-Systems-Answers.docx) · [Original exam ZIP](Embedded-Systems-Project.zip)
 
-[Download the project ZIP](Embedded-Systems-Project.zip) · [PDF answers](Embedded-Systems-Answers.pdf) · [Editable Word answers](Embedded-Systems-Answers.docx) · [Wiring diagram](Wiring.svg) · [Station program](monitor.py) · [Dashboard](dashboard.html)
+[Open the project in VS Code for the Web](https://vscode.dev/github/seanofalla09-prog/AI_VIDEOS/tree/main/Embedded-Systems-IoT) · [GitHub project](https://github.com/seanofalla09-prog/AI_VIDEOS/tree/main/Embedded-Systems-IoT)
 
-Download the files to a folder called `StationProject`. Open `dashboard.html` locally in a browser to use the map. GitHub displays the HTML source when you select the dashboard file.
+## Connect the website to desktop VS Code
 
-![DHT22 connections to the Raspberry Pi GPIO header](Wiring.svg)
+1. Extract **StationProject-VSCode.zip**. In VS Code, use **File → Open Folder** to open the **StationProject** folder containing `dashboard.html` and `stations.json`.
+2. Open the dashboard in a separate desktop Chrome or Edge window. The hosted website and the local `dashboard.html` both support file selection.
+3. Click **Connect VS Code → Choose stations.json**. Select the same file you see in VS Code.
+4. Change Manila’s `temperature` from 31 to 32 in VS Code. Save the file. The selected map reading and comparison bars update within about two seconds while the page is active. Keep IDs A, B and C. Use numbers for both fields.
+5. Choose **Disconnect** to stop reading the file. Refreshing the hosted page also clears the selection. The browser reads only the selected JSON file, keeps the data local and never writes to it.
+
+Use **Load once** for a snapshot, or select the file again after saving on a browser without automatic file access. If the website opens inside another app, open it directly in desktop Chrome or Edge.
+
+## Run the interface on your computer
+
+- **No installation required** to open `dashboard.html` in a browser. Inside VS Code, press **F5** and choose **Dashboard in Chrome** or **Dashboard in Edge**. The browser must be installed.
+- **Automatic preview** with Python 3.11 or newer works in other browsers too. Choose **Terminal → Run Build Task** in desktop VS Code or run `python preview.py` on Windows and `python3 preview.py` on macOS or Linux. The script opens the dashboard and watches `stations.json`. Stop with Ctrl+C. It requires no third-party packages.
+- **Editing the website** works in `dashboard.html`. Save and refresh the local tab to see layout or JavaScript changes. These edits stay local and do not automatically deploy to the hosted site. VS Code for the Web edits the GitHub files. Use the desktop folder for the local file connection and Python tasks.
+- **Real sensor data** uses the separate ThingSpeak steps below. Keep all Read and Write API Keys out of the website, JSON file and repository.
+
+![DHT22 wiring](Wiring.svg)
 
 ## Open the working example
 

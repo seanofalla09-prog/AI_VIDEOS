@@ -1,0 +1,5 @@
+[
+  { "id": "A", "city": "Manila",      "temperature": 31, "humidity": 70 },
+  { "id": "B", "city": "Quezon City", "temperature": 28, "humidity": 82 },
+  { "id": "C", "city": "Makati",      "temperature": 34, "humidity": 65 }
+]

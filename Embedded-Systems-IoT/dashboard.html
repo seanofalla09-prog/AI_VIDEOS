@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-preview="off">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -104,6 +104,55 @@ a{color:var(--teal)}
 @media(max-width:980px){.grid{grid-template-columns:1.5fr 1fr}.city{font-size:26px}aside{gap:10px;padding:15px}.numbers{padding:14px 0}.numbers strong{font-size:30px}.stamp,.stat,.met{font-size:13px}.pin b{font-size:14px}.pin em{font-size:14px}.pin b i{width:21px;font-size:13px}.top{padding:10px}.top h2{font-size:17px}.area{justify-content:space-between}main{padding:18px}}
 @media(max-width:820px){header{flex-wrap:wrap}.grid{grid-template-columns:1fr}h1{font-size:28px}.numbers strong{font-size:33px}#summary>.row{flex-wrap:wrap;gap:5px}aside{padding:20px}#summary button,.tablehead{gap:3%;padding-inline:4px}.bar{gap:4px}}
 @media(max-width:550px){main{padding:16px 10px}header{margin:0 5px 14px}h1{font-size:26px}.top h2{font-size:16px}.top{gap:5px}.selectors button{padding:6px 7px;font-size:12px}.pin b{font-size:12px;gap:4px;padding:2px 4px 2px 2px;border-radius:7px;border-width:1px}.pin b i{font-size:11px;width:17px;padding:3px 0;border-radius:4px}.pin em{font-size:11px;top:calc(100% + 7px)}.pin{padding-bottom:8px}.pin:after{width:6px;height:6px}.pin:before{height:12px;bottom:6px}#summary{padding:14px 10px 9px}.bar{flex-direction:column;align-items:start;gap:5px}.bar>i{width:100%;flex:none;height:5px}#summary button,.tablehead{grid-template-columns:1.3fr 1fr .95fr;font-size:13px;gap:4%}.tablehead{font-size:11px}.choice{gap:5px}.choice i{min-width:20px;height:22px;font-size:12px}.bottom{gap:5px}#summary .meta{font-size:13px}}
+body{font-family:Inter,system-ui,"Segoe UI",sans-serif;background:#f1f6f6}
+main{max-width:1220px;padding:26px 32px}
+h1{font-weight:740;letter-spacing:-.035em}
+h2{font-weight:680}
+header .tag{font-size:12px;letter-spacing:.135em;margin-bottom:5px}
+.actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#connect,.primary,.secondary{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:0 16px;border-radius:9px;background:var(--teal);color:white;font-size:.925rem;font-weight:630;letter-spacing:-.015em;cursor:pointer;border:1px solid transparent;text-decoration:none}
+#connect svg{width:21px;height:21px}
+#connect:hover,.primary:hover{background:#00584f}
+.secondary{color:var(--ink);background:#fff;border-color:#c5d7d5}
+.secondary:hover{background:#edf6f5}
+.selectors button,.tablehead,.status,.meta,.met,.stat,.stamp,.bottom,summary,details p{font-size:.875rem}
+.numbers strong{font-size:clamp(1.5rem,3vw,2.35rem)}
+.city{font-size:1.85rem}
+h1{font-size:2rem}
+.modes{gap:1px}
+.modes button{padding:9px 13px;font-size:.875rem}
+aside{padding:25px}
+.modes button:not([aria-pressed=true]):hover,.selectors button:hover{background:#f7fbfa}
+.pin b{font-size:1rem}
+#summary button{font-size:1rem}
+.bar>span{width:76px}
+.bottom{line-height:1.5;font-size:.875rem}
+:focus-visible{outline:3px solid #2392b8;outline-offset:3px}
+dialog{padding:0;border:1px solid var(--edge);border-radius:19px;background:white;color:var(--ink);width:min(545px,94vw);max-height:92dvh;box-shadow:0 28px 108px #09272b38}
+dialog::backdrop{background:#112e3688;backdrop-filter:blur(3px)}
+.dialogBody{padding:28px}
+dialog h2{font-size:1.5rem;letter-spacing:-.035em}
+dialog .row{margin-bottom:18px}
+dialog ol{margin:0 0 20px;padding:0 0 0 23px}
+dialog li{padding:0 0 0 3px;margin-bottom:13px;line-height:1.5;font-size:1rem}
+dialog li::marker{color:var(--teal);font-weight:700}
+dialog a{font-weight:650;text-underline-offset:3px}
+code{font-family:Consolas,"Liberation Mono",monospace;font-weight:600;font-size:.93em}
+#closeModal{border:0;background:transparent;line-height:1;padding:5px;width:36px;height:36px;border-radius:9px;display:grid;place-items:center}
+#closeModal:hover{background:#f3f5f5}
+#chooser{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#pick{flex:1}
+#feedback{margin-top:13px;line-height:1.5;font-size:.9rem;color:var(--sub)}
+#feedback.error{color:#90330d}
+.extra{padding:16px 28px;border-top:1px solid var(--edge);background:#f5faf9;display:flex;gap:12px 24px;flex-wrap:wrap;font-size:.9rem}
+#fileBar{border:1px solid #b9d9cd;color:#0e514b;margin:0 0 16px;padding:10px 16px;background:#e2f4ed;border-radius:10px;font-size:14px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+#fileBar.error{color:#89391b;background:#fff5ed;border-color:#e7bba5}
+#stopFile{border:0;background:transparent;font-weight:650;text-decoration:underline;text-underline-offset:3px;padding:4px}
+@media(max-width:1100px){header{flex-wrap:wrap}.actions{flex-wrap:wrap}header h1{font-size:1.75rem}main{padding:24px}.grid{grid-template-columns:1.6fr 1fr}aside{padding:18px;gap:12px}.numbers{padding:14px 0}.modes button{padding:8px 10px}#connect{padding:0 12px}.area{justify-content:space-between}.pin b{font-size:14px}}
+@media(max-width:940px){.actions{width:100%;justify-content:space-between;gap:9px}.grid{grid-template-columns:1.45fr 1fr}.met{font-size:14px}aside{padding:15px}.pin em{font-size:14px}.city{font-size:1.5rem}}
+@media(max-width:820px){.grid{grid-template-columns:1fr}.numbers strong{font-size:2rem}aside{padding:20px}#summary button,.tablehead{grid-template-columns:1.12fr 1fr 1fr;gap:3%}#summary button{padding-inline:4px}.bar>span{width:72px}.pin b{font-size:14px}}
+@media(max-width:600px){main{padding:18px 12px 12px}header{margin:0 0 16px;gap:14px}header .tag{font-size:12px;letter-spacing:.1em}header h1{font-size:1.65rem}.actions{gap:10px}.modes{flex:1;justify-content:stretch}.modes button{flex:1;white-space:nowrap;padding:9px 7px;font-size:.875rem}#connect{width:100%;min-height:42px}.top{padding:10px;gap:4px;flex-wrap:wrap}.selectors button{font-size:14px;padding:6px}.top h2{font-size:16px}.pin b{font-size:12px}.pin em{font-size:12px}.tablehead,#summary button,#summary .meta{font-size:14px}.tablehead,#summary button{grid-template-columns:1.25fr 1fr .94fr;gap:2.6%}#summary{padding:14px 9px}.dialogBody{padding:20px}.extra{padding:16px 20px}.bar>span{width:auto}.choice i{font-size:12px}.bottom{font-size:14px}.bar{flex-direction:column;align-items:start;gap:5px}.bar>i{width:100%;flex:none;height:5px}.numbers strong{font-size:1.85rem}}
+@media(max-width:380px){.tablehead,#summary button{font-size:13px}.selectors button{font-size:13px}.top h2{font-size:15px}aside{padding:14px}.pin em{font-size:11px}}
 </style>
 </head>
 <body>
@@ -111,10 +160,29 @@ a{color:var(--teal)}
 <header>
 <div><div class="tag"><svg width="23" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.1"><path d="M1 10h5L9 2l5 16 4-11 2 3h3"/></svg>ENVIRONMENTAL MONITORING</div>
 <h1>Metro Manila stations</h1></div>
-<div class="modes" role="group" aria-label="Data source">
-<button id="case">Case study</button><button id="sample">Sample marker</button><button id="live" hidden>ThingSpeak</button>
+<div class="actions"><div class="modes" role="group" aria-label="Data source">
+<button id="case">Case study</button><button id="sample">Sample marker</button><button id="file" hidden>Local file</button><button id="live" hidden>ThingSpeak</button>
+</div>
+<button id="connect" aria-haspopup="dialog" aria-controls="codeModal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>Connect VS Code</button>
 </div>
 </header>
+<div id="fileBar" hidden><span id="fileStatus" role="status"></span><button id="stopFile">Disconnect</button></div>
+<dialog id="codeModal" aria-labelledby="codeTitle">
+<div class="dialogBody">
+<div class="row"><h2 id="codeTitle">Connect VS Code</h2>
+<button id="closeModal" aria-label="Close"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5l14 14M5 19L19 5"/></svg></button></div>
+<ol>
+<li><a href="StationProject-VSCode.zip" id="download" download>Download the VS Code project</a> and extract the ZIP on your computer.</li>
+<li>In VS Code, choose <b>File › Open Folder</b> and open <code>StationProject</code>.</li>
+<li>Use the button below to select <code>stations.json</code> from that folder. Edit a temperature or humidity value in VS Code and save.</li>
+</ol>
+<div id="chooser"><button id="pick" class="primary">Choose stations.json</button><button id="retry" class="secondary" hidden>Load once</button></div>
+<input type="file" id="browse" accept="application/json,.json" hidden>
+<p id="feedback" role="status"></p>
+</div>
+<div class="extra"><a href="https://vscode.dev/github/seanofalla09-prog/AI_VIDEOS/tree/main/Embedded-Systems-IoT" target="_blank" rel="noopener noreferrer">Open in VS Code for the Web</a><a href="https://github.com/seanofalla09-prog/AI_VIDEOS/tree/main/Embedded-Systems-IoT" target="_blank" rel="noopener noreferrer">View on GitHub</a></div>
+</dialog>
+
 <div class="grid">
 <section class="area">
 <div class="top"><h2>Station map</h2><div class="selectors" role="group" aria-label="Marker values">
@@ -199,13 +267,14 @@ function bar(d,k){
  return '<div class="bar '+(k==="t"?"temp":"rh")+'"><span>'+value(d,k)+'</span><i><i style="width:'+width+'%"></i></i></div>';
 }
 function draw(){
- const data=mode==="case"?records:mode==="sample"?sample:liveRows;
- for(const key of ["t","h","case","sample","live"]) el(key).setAttribute("aria-pressed",key===variable||key===mode);
+ statusFile();
+ const data=mode==="case"?records:mode==="sample"?sample:mode==="file"?fileRows:liveRows;
+ for(const key of ["t","h","case","sample","file","live"]) el(key).setAttribute("aria-pressed",key===variable||key===mode);
  el("summary").hidden=mode==="sample";
- el("hint").textContent=mode==="live"?sync:mode==="sample"?"Illustrative output only. The Manila example uses different values from the case study.":"Exam data • Select a map marker or a station row to inspect its readings.";
+ el("hint").textContent=mode==="file"?"Local readings • Coordinates use the three assigned sites.":mode==="live"?sync:mode==="sample"?"Illustrative output only. The Manila example uses different values from the case study.":"Exam data • Select a map marker or a station row to inspect its readings.";
  el("pins").replaceChildren();el("list").replaceChildren();
  const current=data.find(d=>d.id===active)||data[0];
- if(!current){el("detail").textContent=sync;el("insight").textContent="";return}
+ if(!current){el("detail").textContent=mode==="file"?"Reading stations.json…":sync;el("insight").textContent="";return}
  active=current.id;
  let outside=false;
  for(const d of data){
@@ -224,8 +293,8 @@ function draw(){
  el("insight").textContent=valid.length>=2?"Hottest · "+highest("t")+"     /     Highest humidity · "+highest("h"):
   valid.length?"One reading available":"No current readings";
  const d=current,city=sites[d.id][0];
- const state=mode==="sample"?"Connected":mode==="case"?"Snapshot":d.error?"Unavailable":fresh(d)?"Recent":"Stale";
- const info=mode==="case"?"Case study • Time not supplied":mode==="sample"?"Illustration • No live connection":d.error||"Last entry • "+stamp(d);
+ const state=mode==="file"?"Local file":mode==="sample"?"Connected":mode==="case"?"Snapshot":d.error?"Unavailable":fresh(d)?"Recent":"Stale";
+ const info=mode==="file"?"File read at "+(readAt||"—"):mode==="case"?"Case study • Time not supplied":mode==="sample"?"Illustration • No live connection":d.error||"Last entry • "+stamp(d);
  const meta=mode==="sample"?"Sample monitoring station • Manila":"Station "+d.id+" • Metro Manila";
  const body='<div><div class="row"><span class="caps">'+sites[d.id][1]+'</span><span class="status '+(state==="Connected"||state==="Recent"?"ok":"")+'">'+state+'</span></div><h2 class="city">'+city+'</h2><p class="meta">'+meta+'</p></div>'+
  '<div class="numbers"><div><div class="met">'+thermometer+'Temperature</div><strong class="temp">'+value(d,"t")+'</strong></div><div><div class="met">'+drop+'Humidity</div><strong class="rh">'+value(d,"h")+'</strong></div></div>'+
@@ -243,9 +312,110 @@ async function poll(){
  }catch(e){liveRows=[];sync="Local server unavailable. The dashboard will retry in 20 seconds."}
  finally{busy=false;if(mode==="live")draw()}
 }
-for(const k of ["case","sample","live"])el(k).onclick=()=>{mode=k;active="A";draw();if(k==="live")poll()};
+for(const k of ["case","sample","file","live"])el(k).onclick=()=>{mode=k;active="A";draw();if(k==="live")poll();if(k==="file")refreshFile()};
 for(const k of ["t","h"])el(k).onclick=()=>{variable=k;draw()};
-el("live").hidden=!hosted;draw();if(hosted){poll();setInterval(poll,20000)}
+const localPreview=document.documentElement.dataset.preview==="on" && location.hostname==="127.0.0.1";
+const canWatch=typeof window.showOpenFilePicker==="function" && window.top===window.self;
+let fileRows=[],source=null,lastText=null,issue="",readAt="",watchId=0,reading=false;
+function parseStations(text){
+  const list=JSON.parse(text.replace(/^\uFEFF/,""));
+  if(!Array.isArray(list)||list.length!==records.length) throw new Error("Need A, B and C");
+  return records.map(base=>{
+    const row=list.find(x=>x&&x.id===base.id);
+    if(!row || !Number.isFinite(row.temperature) || row.temperature < -40 || row.temperature > 80 ||
+        !Number.isFinite(row.humidity) || row.humidity<0 || row.humidity>100) throw new Error("Check readings");
+    return {...base,t:row.temperature,h:row.humidity};
+  });
+}
+const invalidMessage="Check the JSON. Include A, B and C with a numeric temperature from −40 to 80 and humidity from 0 to 100.";
+function report(message,error=false){
+  el("feedback").textContent=message;
+  el("feedback").classList.toggle("error",error);
+}
+function statusFile(){
+  el("fileBar").hidden=mode!=="file";
+  el("fileBar").classList.toggle("error",!!issue);
+  el("fileStatus").textContent=issue || (source?.kind==="once"?"Loaded once. Choose the file again after editing.":"Watching stations.json • Saved readings refresh every 2 seconds");
+  el("file").hidden=!source;
+}
+function applyFile(text){
+  if(text.length>65536)throw new Error("Too large");
+  fileRows=parseStations(text);
+  lastText=text;issue="";
+  readAt=new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+}
+async function readFile(file){
+  if(file.size>65536)throw new Error("Too large");
+  return file.text();
+}
+async function refreshFile(){
+  if(reading||!source||source.kind==="once"||mode!=="file")return;
+  const selected=source;
+  reading=true;
+  try{
+    let text;
+    if(selected.kind==="preview"){
+      const r=await fetch("/stations.json",{cache:"no-store",signal:AbortSignal.timeout(5000)});
+      if(!r.ok)throw new Error("Unreadable");
+      text=await r.text();
+    }else{text=await readFile(await selected.handle.getFile())}
+    if(selected!==source) return;
+    if(text===lastText&&!issue)return;
+    applyFile(text);
+    if(mode==="file")draw();
+  }catch(e){
+    if(selected!==source)return;
+    const reason=e instanceof SyntaxError||["Too large","Check readings","Need A, B and C"].includes(e.message)
+      ?invalidMessage:"Could not read stations.json. Reconnect the file or restart the local preview.";
+    issue=reason+(fileRows.length?" Showing the last valid readings.":"");
+    statusFile();
+    if(!fileRows.length&&mode==="file")el("detail").textContent="Waiting for valid readings.";
+  }finally{reading=false}
+}
+function begin(next){
+  source=next;mode="file";active="A";issue="";
+  clearInterval(watchId);
+  if(source.kind!=="once")watchId=setInterval(refreshFile,2000);
+  draw();
+  if(el("codeModal").open)el("codeModal").close();
+}
+async function selectFile(file,handle){
+  try{
+    applyFile(await readFile(file));
+    begin(handle?{kind:"handle",handle}:{kind:"once"});
+  }catch(e){report(invalidMessage,true)}
+}
+el("connect").onclick=()=>{
+  report(canWatch?"Desktop Chrome and Edge read the selected file every 2 seconds. Its contents stay in your browser.":"This browser can load a snapshot. For automatic updates, open the site directly in desktop Chrome or Edge, or run the preview task in VS Code.");
+  el("retry").hidden=!canWatch;
+  el("codeModal").showModal();
+};
+el("closeModal").onclick=()=>el("codeModal").close();
+el("browse").onchange=async e=>{
+  const file=e.target.files[0];e.target.value="";
+  if(file)await selectFile(file,null);
+};
+el("retry").onclick=()=>el("browse").click();
+el("pick").onclick=async()=>{
+  if(!canWatch){el("browse").click();return}
+  try{
+    const [handle]=await showOpenFilePicker({multiple:false,types:[{description:"Station data",accept:{"application/json":[".json"]}}]});
+    await selectFile(await handle.getFile(),handle);
+  }catch(e){
+    if(e.name!=="AbortError")report("File access is unavailable. Choose Load once or start the VS Code preview task.",true);
+  }
+};
+el("stopFile").onclick=()=>{
+  clearInterval(watchId);source=null;lastText=null;fileRows=[];issue="";mode="case";active="A";draw();
+};
+if(location.protocol==="file:"||localPreview||hosted){
+  el("download").href="https://github.com/seanofalla09-prog/AI_VIDEOS/raw/refs/heads/main/Embedded-Systems-IoT/StationProject-VSCode.zip";
+}
+
+el("live").hidden=!hosted;
+if(localPreview){begin({kind:"preview"});refreshFile()}
+else {draw();if(hosted){poll();setInterval(poll,20000)}}
+
 </script>
 </body>
 </html>
